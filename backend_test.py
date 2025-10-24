@@ -465,7 +465,10 @@ def main():
     if tester.failed_tests:
         print(f"\n❌ Failed tests ({len(tester.failed_tests)}):")
         for test in tester.failed_tests:
-            print(f"  - {test.get('test', 'Unknown')}: {test.get('error', f\"Expected {test.get('expected')}, got {test.get('actual')}\"")}")
+            if 'error' in test:
+                print(f"  - {test.get('test', 'Unknown')}: {test['error']}")
+            else:
+                print(f"  - {test.get('test', 'Unknown')}: Expected {test.get('expected')}, got {test.get('actual')}")
     
     success_rate = (tester.tests_passed / tester.tests_run) * 100 if tester.tests_run > 0 else 0
     print(f"\n🎯 Success rate: {success_rate:.1f}%")
